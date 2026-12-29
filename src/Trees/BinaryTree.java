@@ -60,9 +60,64 @@ public class BinaryTree {
         }
     }
 
+public int displaysum(){
+    return sum(this.root);
+}
 
+public int sum(TreeNode node){
+return helperDFS(node,0);
+}
+private int helperDFS(TreeNode node,int sum){
+        if(node==null){
+            return 0;
+        }
+        sum+= node.val;
+        if(node.left == null && node.right == null){
+            return sum;
+        }
+        sum*=10;
+        int left=helperDFS(node.left,sum);
+        int right=helperDFS(node.right,sum);
+        return left+right;
+}
 
+public boolean displaybfs(){
+     return bfs(this.root);
+}
 
+public  boolean bfs(TreeNode node) {
+    if (node == null) {
+        return false;
+    }
+    Queue<TreeNode> queue = new LinkedList<>();
+    queue.add(node);
+    int level = 0;
+    while (!queue.isEmpty()) {
+        int prev = 0;
+        int size = queue.size();
+        for (int i = 0; i < size; i++) {
+            TreeNode curr = queue.poll();
+            if (level % 2 == 0) {
+                if (curr.val % 2 == 0 || prev != 0 && prev >= curr.val) {
+                    return false;
+                }
+            } else {
+                if (curr.val % 2 != 0 || prev != 0 && prev <= curr.val) {
+                    return false;
+                }
+            }
+            prev = curr.val;
+            if (curr.left != null) {
+                queue.add(curr.left);
+            }
+            if (curr.right != null) {
+                queue.add(curr.right);
+            }
+        }
+        level++;
+    }
+    return true;
+}
     public List<List<Integer>> dfs(int target){
        return pathSum(root,target);
     }

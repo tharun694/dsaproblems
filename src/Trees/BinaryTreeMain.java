@@ -15,11 +15,14 @@ public class BinaryTreeMain {
 
     static void main() {
         AVL avl = new AVL();
+
         BinaryTree tree=new BinaryTree();
+
         int[] nums = new int[]{5, 3, 6, 2, 4, 1};
         BinaryTree.TreeNode node=new BinaryTree.TreeNode(5);
        tree.insert();
-        tree.dfs(23);
+
+        System.out.println(tree.displaybfs());
     }
 }
 
