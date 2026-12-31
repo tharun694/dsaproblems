@@ -145,10 +145,44 @@ public  boolean bfs(TreeNode node) {
         helper(node.left,targetSum,list,alllist,currentSum);
         helper(node.right,targetSum,list,alllist,currentSum);
         list.remove(list.size()-1);
+    }
 
+    public  int isValidBSTMethod(){
+       return isValidBSTSubtree(this.root);
+    }
+    public boolean isValidBST(TreeNode root){
+         return helperBST(root,Integer.MIN_VALUE,Integer.MAX_VALUE);
+    }
 
+    private boolean helperBST(TreeNode root, long min,long max) {
+        if (root==null){
+            return true;
+        }
+        if(root.val<min ||root.val>max){
+            return false;
+        }
+        return helperBST(root.left,min,root.val)
+                && helperBST(root.right,root.val,max);
+    }
+    public int isValidBSTSubtree(TreeNode root){
+        return helperBSTSubtree(root,Integer.MIN_VALUE,Integer.MAX_VALUE,1);
+    }
 
+    private int helperBSTSubtree(TreeNode root, long min,long max,int count) {
 
+        if (root==null){
+            return count;
+        }
+        if(root.val>min && root.val<max){
+            count++;
+        }else{
+            if(count>1){
+                count--;
+            }
+        }
+       int left= helperBSTSubtree(root.left,min,root.val,count);
+               int right=  helperBSTSubtree(root.right,root.val,max,count);
+        return left+right;
     }
 
     public void prettyDisplay(TreeNode treeNode, int level) {

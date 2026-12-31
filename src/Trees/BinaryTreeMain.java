@@ -21,8 +21,10 @@ public class BinaryTreeMain {
         int[] nums = new int[]{5, 3, 6, 2, 4, 1};
         BinaryTree.TreeNode node=new BinaryTree.TreeNode(5);
        tree.insert();
+        System.out.println(tree.isValidBSTMethod());
 
-        System.out.println(tree.displaybfs());
+
+
     }
 }
 
